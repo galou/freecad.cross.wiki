@@ -40,7 +40,28 @@ Select `arm` in the tree and create a new joint that will then have `arm` as par
 To be able to select the LCS in the 3D view, hide the link `shoulder`.
 As of March 2024, CROSS::Links cannot be made invisible, you have to make invisible all the link's children as shown below.
 
-![Hide the shoulder link](images/setplacement_joint-0-hide_parent.svg)
+![Hide the shoulder link](images/setplacement_joint-0-hide_parent.png)
+
+Select the joint in the tree.
+
+![Select the joint](images/setplacement_joint-1-select_joint.png)
+
+Then, select the LCS located at the parent joint in the 3D view.
+
+![Select the parent LCS](images/setplacement_joint-2-select_parent_lcs.png)
+
+At last, select the LCS located at the child joint in the 3D view.
+
+![Select the child LCS](images/setplacement_joint-3-select_child_lcs.png)
+
+Running the *SetPlacement* command (cf. below) will lead to no apparently no visible result because the absolute placement of a joint is not computed as long as the joint has no parent link.
+
+![Click on the *SetPlacement* command](images/setplacement_joint-4-run_command.png)
+
+To show-up the joint position, let's add a link, which will be needed to continue modeling anyway.
+Select the joint and use the *Add Link* command.
+
+![Add a link to show the joint's placement](images/setplacement_joint-5-add_link.png)
 
 # Setting the *MountedPlacement* property of links
 
