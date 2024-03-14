@@ -29,6 +29,19 @@ Select either
 
 The *Origin* property of the joint, which will then be the *origin* tag of the export URDF, will be set to the transform from the first selected LCS to the second one.
 
+## Example
+
+Let's take the [robot_5r](https://github.com/galou/cross_test_files/blob/main/fc_files/robot_5r.FCMacro) from the [cross_test_files](https://github.com/galou/cross_test_files/tree/main) repository as starting point.
+See there for installation, open the `fc_files/empty.FCStd` file in FreeCAD and launch the `robot_5r` macro.
+Delete the joints `forearm_hand` and `arm_forearm` as well as the links `hand` and `forearm`.
+
+Select `arm` in the tree and create a new joint that will then have `arm` as parent.
+
+To be able to select the LCS in the 3D view, hide the link `shoulder`.
+As of March 2024, CROSS::Links cannot be made invisible, you have to make invisible all the link's children as shown below.
+
+![Hide the shoulder link](images/setplacement_joint-0-hide_parent.svg)
+
 # Setting the *MountedPlacement* property of links
 
 The *MountedPlacement* is used to bring the shapes that constitute the link to the correct position.
