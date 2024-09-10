@@ -54,14 +54,14 @@ The observer can be used to monitor other objects than those created with CROSS.
 
 The following table shows the (non-trivial) equivalences between URDF- and CROSS features.
 
-| CROSS feature                                                       | URDF/Xacro feature                                    | Explanation                                           |
-|---------------------------------------------------------------------|-------------------------------------------------------|--------------------------------------------------------|
-| `Origin` property of a joint                                        | `origin` tag of a joint                               | Sets the transform between a joint and its parent                                   |
-| `MountedPlacement` property of a link                               | `origin` tag of a link/visual [1]                     | Sets the transform between the mesh coordinates and the link's origin [2]           |
-| Workcell | Xacro file | Allows to include other robot descriptions |
-| XacroObject | `include` and `macro:*` tags | Allows including and using one Xacro macro or a URDF |
-| Joint inside a Workcell | `joint` tag | Allows to create chains in the Xacro file |
-| `RootLink` property of a Workcell | `joint` tag between the root link and the first link of the workcell | Adds a joint and the root link if set |
+| CROSS feature                         | URDF/Xacro feature                                                    | Explanation                                                                |
+|---------------------------------------|-----------------------------------------------------------------------|----------------------------------------------------------------------------|
+| `Origin` property of a joint          | `origin` tag of a joint                                               | Sets the transform between a joint and its parent                          |
+| `MountedPlacement` property of a link | `origin` tag of a link/visual[^1]                                     | Sets the transform between the mesh coordinates and the link's origin[^2]  |
+| Workcell                              | Xacro file                                                            | Allows to include other robot descriptions                                 |
+| XacroObject                           | `include` and `macro:*` tags                                          | Allows including and using one Xacro macro or a URDF                       |
+| Joint inside a Workcell               | `joint` tag                                                           | Allows to create chains in the Xacro file                                  |
+| `RootLink` property of a Workcell     | `joint` tag between the root link and the first link of the work-cell | Adds a joint and the root link to the generated Xacro file if set          |
 
-[1]: also the `origin` tag of a link/collision
-[2]: more precisely, the transform between all `geometry` tags and the link's origin
+[^1]: also the `origin` tag of a link/collision
+[^2]: more precisely, the transform between all `geometry` tags and the link's origin
