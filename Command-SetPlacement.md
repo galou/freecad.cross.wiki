@@ -69,7 +69,7 @@ The *MountedPlacement* is used to bring the shapes that constitute the link to t
 This placement is the transform from the origin of the shape to the location of the joint that is parent of this link.
 
 Let's take a real-world example from the CAD file of Mitsubishi's [RV-5AS](https://www.mitsubishielectric.com/fa/download/cad/rbt/robot/data/assista/rv5as_step.zip) because it can be downloaded from internet without registration.
-Unpack the file and open it in FreeCAD.
+Unpack the file and open it in FreeCAD (leave the `Use LinkGroup` option unchecked).
 
 ![Mitsubishi's RV-5AS in FreeCAD](images/rv-5as.png)
 
@@ -77,13 +77,15 @@ Let us concentrate on the object *RV5AS_J5_WRIST_MODEL* and use it to illustrate
 Follow these steps:
 - Select the part **RV5AS_SO-ASSY_MODEL_ASM** and make it the active object (right-click or double-click)
 - Select the object **RV5AS_J5_WRIST_MODEL** and make a new *PartDesign::Body* (ignore the warning about multiple solid), a link to the original object is created inside the body.
-- Create 1 local coordinate system as stated above and illustrated below, where the joint of the parent link needs to be (we'll use it later).
+- Create 1 local coordinate system as stated above and illustrated below, where the joint of the parent link needs to be (we'll use it later). Select the body, which should be the active body, and choose ["Create a local coordinate system"](https://wiki.freecad.org/PartDesign_CoordinateSystem) from the PartDesign Workbench.
 
 ![LCS for wrist](images/lcs_mitsubishi_wrist.png)
 
 - Hide the part **RV5AS_SO-ASSY_MODEL_ASM**  (right-click or "space")
 - Create a *Robot*, 2 *Links*, and a *Joint*.
 - Set the first link as parent of the joint and the second one as child.
+- Set the joint type to `revolute` to be able to actuate it.
+- Select the second link in the tree and click on the "…" on the right of its `Real` property and select the body created earlier.
 - You can see that the joint axis (the z-axis, in blue) is not aligned with the cylindrical shape of the link
 
 ![Wrong MountedPlacement](images/mitsubishi_wrist_wrong_mounted_placement.png)
@@ -93,10 +95,9 @@ Follow these steps:
 
 ![Correct MountedPlacement](images/mitsubishi_wrist_good_mounted_placement.png)
 
-- To align it, set *MountedPlacement* to Position (0, 0, 5.3) and Yaw-Pitch-Roll (-180, 0, 90)
-
 Now, let us reproduce this with the *SetPlacement* command.
 Select the link **Link001** in the tree.
 Ctrl-select the LCS in the 3D view.
 Ctrl-select the link **Link** in the tree (we use this object because it has a null placemement).
 Run the *SetPlacement* command to set the *MountedPlacement* property.
+The *MountedPlacement* property will be set such that it corresponds to the transform from the LCS (which has the Placement `App.Placement(App.Vector(0, -5.3, 0), App.Rotation(0, 0.70711, 0.70711, 0))` i.e. rpy: (90, 0, -180) deg before calling the *SetPlacement* command) to `Link`.

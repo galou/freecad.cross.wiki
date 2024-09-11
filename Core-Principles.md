@@ -4,7 +4,7 @@ This page explains the core principles of CROSS.
 
 ## Robot
 
-A robot is a collection of links and joints.
+A [robot](Robot) is a collection of links and joints.
 It is the main object in CROSS when working with URDF (i.e. not Xacro).
 
 Has a context menu.
